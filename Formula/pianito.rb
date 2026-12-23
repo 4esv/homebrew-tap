@@ -1,20 +1,20 @@
 class Pianito < Formula
   desc "CLI piano tuner with guided coaching and real-time visual feedback"
   homepage "https://github.com/4esv/pianito"
-  version "0.1.0"
+  version "0.1.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/4esv/pianito/releases/download/v0.1.0/pianito-aarch64-apple-darwin.tar.xz"
-      sha256 "186157c41745dc5d4f968bae9dea15229ecd1d9b3d686328382b6ebd6a43604b"
+      url "https://github.com/4esv/pianito/releases/download/v0.1.1/pianito-aarch64-apple-darwin.tar.xz"
+      sha256 "7e3e2f70e2eb257a7ccf92b87894f305ce82e3379bd90c6f1d97a2dcbf97d82a"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/4esv/pianito/releases/download/v0.1.0/pianito-x86_64-apple-darwin.tar.xz"
-      sha256 "028644608ab7f2db42a21da7a8c9aac0c614668bd106412d9c2b7ac47e4d5f07"
+      url "https://github.com/4esv/pianito/releases/download/v0.1.1/pianito-x86_64-apple-darwin.tar.xz"
+      sha256 "e15793e137b7d8623db7d77b48dfae2c6f429b8ea3cd8a8f41b83846c09bd080"
     end
   end
   if OS.linux? && Hardware::CPU.intel?
-    url "https://github.com/4esv/pianito/releases/download/v0.1.0/pianito-x86_64-unknown-linux-gnu.tar.xz"
-    sha256 "3aeba338e1f7b83230c1a12a6ebdb5752a0e42206350c3c406d1c2e4ea79119e"
+    url "https://github.com/4esv/pianito/releases/download/v0.1.1/pianito-x86_64-unknown-linux-gnu.tar.xz"
+    sha256 "d8e5bd9b3d0cdfd2c604b041b35a0273e0b61619cfdec967292b2afb44415268"
   end
   license "MIT"
 
@@ -40,9 +40,15 @@ class Pianito < Formula
   end
 
   def install
-    bin.install "pianito" if OS.mac? && Hardware::CPU.arm?
-    bin.install "pianito" if OS.mac? && Hardware::CPU.intel?
-    bin.install "pianito" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "pianito"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "pianito"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "pianito"
+    end
 
     install_binary_aliases!
 
